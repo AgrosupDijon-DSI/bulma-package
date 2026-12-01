@@ -54,7 +54,7 @@ class TypoScriptUtility
     {
         $output = [];
         foreach ($input as $key => $value) {
-            $parts = explode('.', $key);
+            $parts = explode('.', (string)$key);
             $nested = &$output;
             while (count($parts) > 1) {
                 $nested = &$nested[array_shift($parts)];
