@@ -17,6 +17,8 @@ use TYPO3\CMS\Core\Database\ConnectionPool;
  */
 class PageLayoutUtility
 {
+    public const CUSTOM_LAYOUT_THRESHOLD = 100;
+
     public function __construct(
         private readonly ConnectionPool $connectionPool
     ) {
@@ -41,8 +43,8 @@ class PageLayoutUtility
         }
 
         foreach ($resultRows as $row) {
-            // Multiply uid by 100 to differenciate from "normal" items
-            $parameters['items'][] = [$row['label'], $row['uid'] * 100];
+            // Multiply uid by CUSTOM_LAYOUT_THRESHOLD to differenciate from "normal" items
+            $parameters['items'][] = [$row['label'], $row['uid'] * self::CUSTOM_LAYOUT_THRESHOLD];
         }
     }
 }
