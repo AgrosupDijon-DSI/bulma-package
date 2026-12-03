@@ -16,6 +16,9 @@ $blockquote-color: cv.getVar("text") !default;
       "blockquote-color": #{$blockquote-color},
     )
   );
+  .title, .subtitle {
+    color: var(--bulma-content-heading-color);
+  }
 }
 
 .text-underline {

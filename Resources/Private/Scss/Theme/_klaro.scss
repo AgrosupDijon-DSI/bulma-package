@@ -5,21 +5,38 @@
 @use "bulma/sass/elements/title";
 
 $klaro-trigger-zindex: 1080 !default;
-$klaro-trigger-bg: cv.getVar("primary") !default;
-$klaro-trigger-color: cv.getVar("primary-invert") !default;
 $klaro-title-weight: functions.getVarWithFallback("title-weight", title.$title-weight) !default;
-$klaro-title-size: functions.getVarWithFallback("title-weight", title.$title-size) !default;
+$klaro-title-size: functions.getVarWithFallback("title-size", title.$title-size) !default;
+$klaro-notice-max-width: 500px !default;
+$klaro-trigger-max-width: 210px !default;
 
 #{iv.$variables-host} {
   @include cv.register-vars(
     (
       "klaro-trigger-zindex": #{$klaro-trigger-zindex},
-      "klaro-trigger-bg": #{$klaro-trigger-bg},
-      "klaro-trigger-color": #{$klaro-trigger-color},
       "klaro-title-weight": #{$klaro-title-weight},
       "klaro-title-size": #{$klaro-title-size},
+      "klaro-notice-max-width": #{$klaro-notice-max-width},
+      "klaro-trigger-max-width": #{$klaro-trigger-max-width},
     )
   );
+}
+
+.klaro {
+  --green1: #{cv.getVar('link')};
+  --font-size: #{cv.getVar('size-normal')};
+  --notice-max-width: #{cv.getVar('klaro-notice-max-width')};
+}
+
+.klaro.cm-as-context-notice {
+  --green2: #{cv.getVar('link')};
+  .context-notice {
+    padding: cv.getVar('block-spacing');
+  }
+}
+
+.container .klaro.cm-as-context-notice {
+  padding: 0;
 }
 
 .cookie-notice {
@@ -31,115 +48,92 @@ $klaro-title-size: functions.getVarWithFallback("title-weight", title.$title-siz
   font-size: cv.getVar("klaro-title-size");
 }
 
-.cn-ok {
-  @extend .#{iv.$class-prefix}buttons;
-}
+#klaro,
+.klaro.cm-as-context-notice .context-notice {
+  .cn-ok, .cn-buttons, .cm-buttons {
+    @extend .#{iv.$class-prefix}buttons;
+  }
 
-.cm-link {
-  @extend .#{iv.$class-prefix}button, .#{iv.$class-prefix}is-info;
-  font-size: 1em;
-  flex-grow: 0;
-
-  &:hover {
-    text-decoration: none !important;
+  .cm-link, .cm-btn {
+    @extend .#{iv.$class-prefix}button
   }
 }
 
-.klaro .cookie-notice:not(.cookie-modal-notice) .cn-body .cn-learn-more {
-  flex-grow: 0;
-}
-
-.cm-btn {
-  @extend .#{iv.$class-prefix}button;
-}
-
-.klaro .cookie-notice:not(.cookie-modal-notice) .cn-body .cn-ok {
-  align-items: flex-end;
-}
-
-.klaro .cookie-notice:not(.cookie-modal-notice) .cn-body .cn-learn-more {
-  display: inline-flex;
-}
-
-.klaro .cookie-modal .cm-btn, .klaro .context-notice .cm-btn, .klaro .cookie-notice .cm-btn {
-  padding-bottom: cv.getVar("button-padding-vertical");
-  padding-left: cv.getVar("button-padding-horizontal");
-  padding-right: cv.getVar("button-padding-horizontal");
-  padding-top: cv.getVar("button-padding-vertical");
-
-  &.cm-btn-danger {
-    @extend .#{iv.$class-prefix}is-danger;
-  }
-}
-
-.klaro {
-  --green1: #{cv.getVar("success")};
-  --blue1: #{cv.getVar("info")};
-  --notice-max-width: 450px;
-}
-
-.klaro.cm-as-context-notice {
-  --green2: #{cv.getVar("success")};
-  --blue1: #{cv.getVar("info")};
-}
-
-.klaro .cookie-notice a {
-  --green1: #{cv.getVar("white")};
-}
-
-.klaro .cookie-modal .cm-btn.cm-btn-success, .klaro .cookie-notice .cm-btn.cm-btn-success {
-  @extend .#{iv.$class-prefix}is-success;
-
-  &.cm-btn-info {
+#klaro {
+  .cm-link, .cm-btn-info {
     @extend .#{iv.$class-prefix}is-info;
   }
+
+  .cm-btn-danger {
+    @extend .#{iv.$class-prefix}is-danger;
+  }
+
+  .cm-btn-success:not(.cm-btn-info) {
+    @extend .#{iv.$class-prefix}is-success;
+  }
+
+  .klaro .cookie-notice:not(.cookie-modal-notice) .cn-body .cn-ok div {
+    margin-top: 0;
+  }
 }
 
-.klaro .context-notice .cm-btn.cm-btn-success {
-  @extend .#{iv.$class-prefix}is-primary;
+.klaro.cm-as-context-notice .context-notice {
+  .cm-btn {
+    &.cm-btn-success, &.cm-btn-success-var {
+      background-color: hsl(var(--bulma-button-h), var(--bulma-button-s), calc(var(--bulma-button-background-l) + var(--bulma-button-background-l-delta)));
+    }
+
+    &.cm-btn-success {
+      @extend .#{iv.$class-prefix}is-primary;
+    }
+
+    &.cm-btn-success-var {
+      @extend .#{iv.$class-prefix}is-success;
+    }
+  }
+}
+
+.klaro.cm-as-context-notice .context-notice p.cm-buttons,
+#klaro .klaro .cookie-notice:not(.cookie-modal-notice) .cn-body .cn-ok a,
+#klaro .klaro .cookie-notice:not(.cookie-modal-notice) .cn-body .cn-buttons button.cm-btn {
+  margin-top: cv.getVar('block-spacing');
+}
+
+.klaro.cm-as-context-notice .context-notice p.ccn-description-empty-store {
+  margin-top: 0;
 }
 
 #klaro:has(> .klaro > #klaro-cookie-notice) + button[data-klaro-trigger],
-#klaro:has(> .klaro > #klaro-cookie-notice) + button[data-klaro-trigger] + button[data-klaro-trigger] {
+#klaro:has(> .klaro > #cookieScreen) + button[data-klaro-trigger],
+#klaro:has(> .klaro > #klaro-cookie-notice) + button[data-klaro-trigger] + button[data-klaro-trigger],
+#klaro:has(> .klaro > #cookieScreen) + button[data-klaro-trigger] + button[data-klaro-trigger] {
   display: none;
 }
 
 button[data-klaro-trigger] {
-  @extend .#{iv.$class-prefix}button;
+  @extend .#{iv.$class-prefix}button, .#{iv.$class-prefix}is-primary;
   font-size: cv.getVar("small-font-size");
+  max-width: cv.getVar('klaro-trigger-max-width');
+  white-space: normal;
 
   transition: transform 1s ease;
-  transform: translateY(1.2rem);
+  transform: translateY(65%);
 
   position: fixed;
-  overflow: hidden;
-  display: flex;
-  flex-wrap: nowrap;
   z-index: cv.getVar("klaro-trigger-zindex");
-
-  color: cv.getVar("klaro-trigger-color");
-  background-color: cv.getVar("klaro-trigger-bg");
-
-  padding: .5rem;
-
-  cursor: pointer;
-
   bottom: 0;
   left: 3rem;
-  border-top-left-radius: .5rem;
-  border-top-right-radius: .5rem;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 
   &:hover {
     transform: translateY(0);
-    color: white;
     text-decoration: none;
   }
 }
 
 button[data-klaro-trigger] + button[data-klaro-trigger] {
-  left: calc(3rem + 200px);
+  left: calc(3rem + #{cv.getVar('klaro-trigger-max-width')} + 1rem);
 }
 
 
