@@ -3,8 +3,6 @@
 use AgrosupDijon\BulmaPackage\Form\FormDataProvider\TcaCTypeItem;
 use AgrosupDijon\BulmaPackage\Hooks\PageRenderer\BulmaMetaTagHook;
 use AgrosupDijon\BulmaPackage\Hooks\PageRenderer\BulmaPageTitleHook;
-use AgrosupDijon\BulmaPackage\Hooks\PageRenderer\PreProcessHook;
-use AgrosupDijon\BulmaPackage\Parser\ScssParser;
 use TYPO3\CMS\Backend\Form\FormDataProvider\TcaSelectItems;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Core\Environment;
@@ -48,18 +46,6 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['fluid']['namespaces']['asd'][] = 'AgrosupDij
  * Add default RTE configuration for Bulma package
  */
 $GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['bulma'] = 'EXT:bulma_package/Configuration/RTE/Default.yaml';
-
-/***************
- * Register css processing parser
- */
-$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['ext/bulma-package/css']['parser'][ScssParser::class] = ScssParser::class;
-
-/***************
- * Register css processing hooks
- */
-if (!(bool)$bulmaPackageConfiguration['disableScssProcessing']) {
-    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_pagerenderer.php']['render-preProcess'][PreProcessHook::class] = PreProcessHook::class . '->execute';
-}
 
 /***************
  * Register title processing hooks

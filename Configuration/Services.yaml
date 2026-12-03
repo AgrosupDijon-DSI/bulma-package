@@ -16,9 +16,6 @@ services:
   AgrosupDijon\BulmaPackage\Hooks\PageRenderer\BulmaPageTitleHook:
     public: true
 
-  AgrosupDijon\BulmaPackage\Hooks\PageRenderer\PreProcessHook:
-    public: true
-
   AgrosupDijon\BulmaPackage\Utility\PageLayoutUtility:
     public: true
 
