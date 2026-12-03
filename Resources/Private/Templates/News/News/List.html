@@ -16,16 +16,16 @@
 		<f:if condition="{overwriteDemand.categories}">
 			<div class="notification is-info">
 				<div class="level">
-					<div class="level-left"><f:translate key="news_filter_by_cat" extensionName="bulma_package" /><strong>{categories.0.title}</strong></div>
-					<div class="level-right"><f:link.page><f:translate key="news_remove_filter" extensionName="bulma_package" /></f:link.page></div>
+					<div class="level-left"><f:translate key="bulma_package.messages:news_filter_by_cat" /><strong>{categories.0.title}</strong></div>
+					<div class="level-right"><f:link.page><f:translate key="bulma_package.messages:news_remove_filter" /></f:link.page></div>
 				</div>
 			</div>
 		</f:if>
 		<f:if condition="{overwriteDemand.tags}">
 			<div class="notification is-info">
 				<div class="level">
-					<div class="level-left"><f:translate key="news_filter_by_tag" extensionName="bulma_package" /><strong>{tags.0.title}</strong></div>
-					<div class="level-right"><f:link.page><f:translate key="news_remove_filter" extensionName="bulma_package" /></f:link.page></div>
+					<div class="level-left"><f:translate key="bulma_package.messages:news_filter_by_tag" /><strong>{tags.0.title}</strong></div>
+					<div class="level-right"><f:link.page><f:translate key="bulma_package.messages:news_remove_filter" /></f:link.page></div>
 				</div>
 			</div>
 		</f:if>
@@ -53,7 +53,7 @@
 					<!-- Link to list -->
 					<div class="{settings.layouts.{settings.templateLayout}.list.seeAll.wrapperCssClasses -> f:or(alternative:settings.layouts.default.list.seeAll.wrapperCssClasses)}">
 						<f:link.page class="{settings.layouts.{settings.templateLayout}.list.seeAll.buttonCssClasses -> f:or(alternative:settings.layouts.default.list.seeAll.buttonCssClasses)}" pageUid="{settings.listPid}">
-							<f:translate key="news_list_see_all" extensionName="bulma_package" />
+							<f:translate key="bulma_package.messages:news_list_see_all" />
 						</f:link.page>
 					</div>
 				</f:if>

@@ -2,22 +2,22 @@
     <nav class="pagination" role="navigation" aria-label="pagination">
         <f:if condition="{pagination.previousPageNumber} && {pagination.previousPageNumber} >= {pagination.firstPageNumber}">
             <f:then>
-                <a class="pagination-previous" href="{f:uri.action(action:actionName, arguments:{currentPage: pagination.previousPageNumber},addQueryString:1)}" title="{f:translate(key:'pagination.previous')}">
-                    {f:translate(key:'widget.pagination.previous', extensionName: 'fluid')}
+                <a class="pagination-previous" href="{f:uri.action(action:actionName, arguments:{currentPage: pagination.previousPageNumber},addQueryString:1)}" title="{f:translate(key:'fluid.messages:widget.pagination.previous')}">
+                    {f:translate(key:'fluid.messages:widget.pagination.previous')}
                 </a>
             </f:then>
             <f:else>
-                <span class="pagination-previous is-disabled">{f:translate(key:'widget.pagination.previous', extensionName: 'fluid')}</span>
+                <span class="pagination-previous is-disabled">{f:translate(key:'fluid.messages:widget.pagination.previous')}</span>
             </f:else>
         </f:if>
         <f:if condition="{pagination.nextPageNumber} && {pagination.nextPageNumber} <= {pagination.lastPageNumber}">
             <f:then>
-                <a class="pagination-next" href="{f:uri.action(action:actionName, arguments:{currentPage: pagination.nextPageNumber},addQueryString:1)}" title="{f:translate(key:'pagination.next')}">
-                    {f:translate(key:'widget.pagination.next', extensionName: 'fluid')}
+                <a class="pagination-next" href="{f:uri.action(action:actionName, arguments:{currentPage: pagination.nextPageNumber},addQueryString:1)}" title="{f:translate(key:'fluid.messages:widget.pagination.next')}">
+                    {f:translate(key:'fluid.messages:widget.pagination.next')}
                 </a>
             </f:then>
             <f:else>
-                <span class="pagination-next is-disabled">{f:translate(key:'widget.pagination.next', extensionName: 'fluid')}</span>
+                <span class="pagination-next is-disabled">{f:translate(key:'fluid.messages:widget.pagination.next')}</span>
             </f:else>
         </f:if>
         <ul class="pagination-list">
