@@ -5,13 +5,13 @@
             <f:cObject typoscriptObjectPath="lib.bulmaPackage.address" />
             <f:if condition="{quickLinksNavigation}">
                 <div class="column">
-                    <p class="title is-3">{f:translate(key: 'footer-title-menu', extensionName: 'bulma_package')}</p>
+                    <p class="title is-3">{f:translate(key: 'bulma_package.messages:footer-title-menu')}</p>
                     <f:render partial="Navigation/QuickLinks" arguments="{quickLinks: quickLinksNavigation}" />
                 </div>
             </f:if>
             <f:if condition="{f:cObject(typoscriptObjectPath: 'lib.bulmaPackage.socialsLinks') -> asd:format.trim()}">
                 <div class="column">
-                    <p class="title is-3">{f:translate(key: 'footer-title-social', extensionName: 'bulma_package')}</p>
+                    <p class="title is-3">{f:translate(key: 'bulma_package.messages:footer-title-social')}</p>
                     <f:cObject typoscriptObjectPath="lib.bulmaPackage.socialsLinks" />
                 </div>
             </f:if>
