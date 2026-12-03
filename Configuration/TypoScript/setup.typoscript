@@ -39,8 +39,10 @@
 ################################
 plugin.tx_bulmapackage {
   settings {
-    overrideParserVariables = {$plugin.bulma_package.settings.overrideParserVariables}
-    cssSourceMapping = {$plugin.bulma_package.settings.cssSourceMapping}
+    colorPalette {
+      cssVarsPrefix = {$plugin.bulma_package.settings.colorPalette.cssVarsPrefix}
+      linkFallbackToPrimary = {$plugin.bulma_package.settings.colorPalette.linkFallbackToPrimary}
+    }
   }
 }
 

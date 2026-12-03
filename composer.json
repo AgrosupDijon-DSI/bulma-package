@@ -30,11 +30,11 @@
 		"typo3/cms-install": "^14.3",
 		"typo3/cms-rte-ckeditor": "^14.3",
 		"typo3/cms-seo": "^14.3",
-		"scssphp/scssphp": "^2.1",
 		"ext-dom": "*",
 		"ext-simplexml": "*",
 		"symfony/dom-crawler": "^7.1",
-		"symfony/css-selector": "^7.1"
+		"symfony/css-selector": "^7.1",
+		"spatie/color": "^2.1"
 	},
 	"require-dev": {
 		"typo3/cms-form": "^14.3",
