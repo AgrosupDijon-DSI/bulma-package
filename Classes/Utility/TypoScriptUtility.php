@@ -66,4 +66,9 @@ class TypoScriptUtility
         }
         return $output;
     }
+
+    public static function getConfig(ServerRequestInterface $request): array
+    {
+        return $request->getAttribute('frontend.typoscript')?->getConfigArray() ?? [];
+    }
 }

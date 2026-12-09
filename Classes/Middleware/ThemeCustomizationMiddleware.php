@@ -76,7 +76,7 @@ final readonly class ThemeCustomizationMiddleware implements MiddlewareInterface
         // Fetch customization from database
         $palette = $this->getColorPaletteFromDatabase($layoutUid);
 
-        $colorPaletteSettings = TypoScriptUtility::getSetup($request)['plugin.']['tx_bulmapackage.']['settings.']['colorPalette.'] ?? [];
+        $colorPaletteSettings = TypoScriptUtility::getConfig($request)['colorPalette.']  ?? [];
 
         $style = '';
         if (
@@ -96,7 +96,7 @@ final readonly class ThemeCustomizationMiddleware implements MiddlewareInterface
                 'theme-customization-' . $layoutUid,
                 $style,
                 [],
-                ['priority' => false]
+                ['priority' => true]
             );
         }
     }
