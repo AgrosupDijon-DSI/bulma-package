@@ -52,7 +52,7 @@ class WebsiteModuleController extends ActionController
     public function initializeAction(): void
     {
         $this->moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-        $this->moduleTemplate->setTitle($this->getLanguageService()->sL('bulma_package.mod:mlang_labels_tablabel'));
+        $this->moduleTemplate->setTitle($this->getLanguageService()->sL('bulma_package.modules.website:title'));
     }
 
     /**
@@ -79,7 +79,7 @@ class WebsiteModuleController extends ActionController
         ]);
 
         $this->addMainMenu('overview');
-        $this->configureCommonDocHeader('overview', $this->getLanguageService()->sL('backend.siteconfiguration_module:mlang_labels_tablabel'));
+        $this->configureCommonDocHeader('overview', $this->getLanguageService()->sL('bulma_package.websitemodule:overview.title'));
 
         return $this->moduleTemplate->renderResponse('WebsiteModule/Overview');
     }
