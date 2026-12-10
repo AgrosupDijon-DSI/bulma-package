@@ -1,15 +1,16 @@
 @use "bulma/sass/utilities/css-variables" as cv;
 @use "bulma/sass/utilities/initial-variables" as iv;
-@use "bulma/sass/elements/box";
+@use "bulma/sass/elements/box" as b;
+@use "utilities/functions";
 
 $icon-group-background-color: cv.getVar("box-background-color") !default;
 $icon-group-background-color-hover: cv.getVar("primary-light") !default;
-$icon-group-radius: cv.getVar("box-radius") !default;
+$icon-group-radius: functions.getVarWithFallback("box-radius", b.$box-radius) !default;
 $icon-group-border: none !default;
-$icon-group-shadow: cv.getVar("box-shadow") !default;
-$icon-group-padding: cv.getVar("box-padding") !default;
-$icon-group-link-hover-shadow: cv.getVar("box-link-hover-shadow") !default;
-$icon-group-link-active-shadow: cv.getVar("box-link-active-shadow") !default;
+$icon-group-shadow: functions.getVarWithFallback("box-shadow", b.$box-shadow) !default;
+$icon-group-padding: functions.getVarWithFallback("box-padding", b.$box-padding) !default;
+$icon-group-link-hover-shadow: functions.getVarWithFallback("box-link-hover-shadow", b.$box-link-hover-shadow) !default;
+$icon-group-link-active-shadow: functions.getVarWithFallback("box-link-active-shadow", b.$box-link-active-shadow) !default;
 
 .#{iv.$class-prefix}icon-group {
   @include cv.register-vars(
@@ -69,12 +70,11 @@ $icon-group-link-active-shadow: cv.getVar("box-link-active-shadow") !default;
     height: 100%;
 
     .boxed & {
-      @extend .#{iv.$class-prefix}box;
-      border-radius: cv.getVar("icon-group-radius");
       background-color: cv.getVar("icon-group-background-color");
+      border-radius: cv.getVar("icon-group-radius");
+      box-shadow: cv.getVar("icon-group-shadow");
       border: cv.getVar("icon-group-border");
       padding: cv.getVar("icon-group-padding");
-      box-shadow: cv.getVar("icon-group-shadow");
     }
 
     .boxed a & {
