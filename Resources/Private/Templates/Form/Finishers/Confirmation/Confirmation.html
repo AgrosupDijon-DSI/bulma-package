@@ -2,11 +2,11 @@
 <div id="{form.identifier}">
     <f:if condition="{isPreparedMessage}">
         <f:then>
-            {message -> f:format.raw()}
+            {message -> f:sanitize.html() -> f:transform.html()}
         </f:then>
         <f:else>
             <div  class="notification is-success">
-                {message -> f:format.nl2br()}
+                {message -> f:sanitize.html() -> f:transform.html()}
             </div>
         </f:else>
     </f:if>
