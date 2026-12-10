@@ -168,6 +168,7 @@ $GLOBALS['TCA']['tt_content']['columns']['space_after_class']['config']['items']
 
 // Override table_class
 $GLOBALS['TCA']['tt_content']['columns']['table_class']['config']['renderType'] = 'selectCheckBox';
+$GLOBALS['TCA']['tt_content']['columns']['table_class']['config']['dbFieldLength'] = 255;
 $GLOBALS['TCA']['tt_content']['columns']['table_class']['config']['items'][0] = [
     'label' => 'bulma_package.backend:tablelayout.fullwidth',
     'value' => 'fullwidth',
