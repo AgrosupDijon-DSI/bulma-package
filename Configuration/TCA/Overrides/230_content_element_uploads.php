@@ -1,5 +1,7 @@
 <?php
 
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+
 /*
  * This file is part of the package agrosup-dijon/bulma-package.
  *
@@ -38,17 +40,37 @@ $GLOBALS['TCA']['tt_content']['types']['uploads'] = array_replace_recursive(
         ',
     ]
 );
-
-$displayCondLayoutCard = [
-    'OR' => [
-        'FIELD:CType:!=:uploads',
-        'AND' => [
-            'FIELD:CType:=:uploads',
-            'FIELD:layout:=:3',
+ExtensionManagementUtility::addRecordType(
+    [
+        'label' => 'frontend.ttc:CType.uploads',
+        'description' => 'frontend.ttc:CType.uploads.description',
+        'value' => 'uploads',
+        'icon' => 'content-special-uploads',
+        'group' => 'lists',
+    ],
+    '
+            --palette--;;headers,
+            --palette--;;uploads,
+            --palette--;;uploadslayout,
+        --div--;frontend.ttc:tabs.appearance,
+            --palette--;frontend.ttc:palette.frames;frames,
+            --palette--;bulma_package.backend:palette.cardlayout;cardlayout,
+            --palette--;frontend.ttc:palette.appearanceLinks;appearanceLinks,
+        --div--;core.form.tabs:categories,
+            categories
+    ',
+    [
+        'columnsOverrides' => [
+            'table_class' => [
+                'displayCond' => 'FIELD:layout:=:3',
+            ],
+            'cols' => [
+                'displayCond' => 'FIELD:layout:=:3',
+            ],
+            'table_header_position' => [
+                'displayCond' => 'FIELD:layout:=:3',
+            ],
         ],
     ],
-];
-
-$GLOBALS['TCA']['tt_content']['columns']['table_class']['displayCond'] = $displayCondLayoutCard;
-$GLOBALS['TCA']['tt_content']['columns']['cols']['displayCond'] = $displayCondLayoutCard;
-$GLOBALS['TCA']['tt_content']['columns']['table_header_position']['displayCond'] = $displayCondLayoutCard;
+    'replace:uploads'
+);

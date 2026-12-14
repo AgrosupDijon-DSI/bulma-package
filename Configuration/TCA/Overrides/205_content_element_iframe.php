@@ -11,60 +11,26 @@ use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 defined('TYPO3') or die();
 
-/***************
- * Add Content Element
- */
-if (!is_array($GLOBALS['TCA']['tt_content']['types']['iframe'] ?? false)) {
-    $GLOBALS['TCA']['tt_content']['types']['iframe'] = [];
-}
-
-/***************
- * Add content element to selector list
- */
-ExtensionManagementUtility::addTcaSelectItem(
-    'tt_content',
-    'CType',
+ExtensionManagementUtility::addRecordType(
     [
         'label' => 'bulma_package.backend:content_element.iframe',
+        'description' => 'bulma_package.backend:content_element.iframe.description',
         'value' => 'iframe',
         'icon' => 'content-bulmapackage-iframe',
         'group' => 'special',
     ],
-    'html',
-    'after'
-);
-
-/***************
- * Assign Icon
- */
-$GLOBALS['TCA']['tt_content']['ctrl']['typeicon_classes']['iframe'] = 'content-bulmapackage-iframe';
-
-/***************
- * Configure element type
- */
-$GLOBALS['TCA']['tt_content']['types']['iframe'] = array_replace_recursive(
-    $GLOBALS['TCA']['tt_content']['types']['iframe'],
+    '
+            --palette--;;general,
+            header;frontend.ttc:header.ALT.html_formlabel,
+            bodytext;bulma_package.backend:field.iframe_bodytext,
+        --div--;frontend.ttc:tabs.appearance,
+            --palette--;;frames,
+            --palette--;bulma_package.backend:palette.iframelayout;iframelayout,
+            --palette--;;appearanceLinks,
+        --div--;core.form.tabs:categories,
+            categories,
+    ',
     [
-        'showitem' => '
-            --div--;core.form.tabs:general,
-                --palette--;;general,
-                header;frontend.ttc:header.ALT.html_formlabel,
-                bodytext;bulma_package.backend:field.iframe_bodytext,
-            --div--;frontend.ttc:tabs.appearance,
-                --palette--;;frames,
-                --palette--;bulma_package.backend:palette.iframelayout;iframelayout,
-                --palette--;;appearanceLinks,
-            --div--;core.form.tabs:language,
-                --palette--;;language,
-            --div--;core.form.tabs:access,
-                --palette--;;hidden,
-                --palette--;;access,
-            --div--;core.form.tabs:categories,
-                categories,
-            --div--;core.form.tabs:notes,
-                rowDescription,
-            --div--;core.form.tabs:extended,
-        ',
         'columnsOverrides' => [
             'bodytext' => [
                 'config' => [
@@ -73,7 +39,8 @@ $GLOBALS['TCA']['tt_content']['types']['iframe'] = array_replace_recursive(
                 ],
             ],
         ],
-    ]
+    ],
+    'after:html'
 );
 
 ExtensionManagementUtility::addFieldsToPalette(

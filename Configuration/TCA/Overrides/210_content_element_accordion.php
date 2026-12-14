@@ -11,63 +11,6 @@ use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 defined('TYPO3') or die();
 
-/***************
- * Add Content Element
- */
-if (!is_array($GLOBALS['TCA']['tt_content']['types']['accordion'] ?? false)) {
-    $GLOBALS['TCA']['tt_content']['types']['accordion'] = [];
-}
-
-/***************
- * Add content element to selector list
- */
-ExtensionManagementUtility::addTcaSelectItem(
-    'tt_content',
-    'CType',
-    [
-        'label' => 'bulma_package.backend:content_element.accordion',
-        'value' => 'accordion',
-        'icon' => 'content-bulmapackage-accordion',
-        'group' => 'special',
-    ],
-    'html',
-    'after'
-);
-
-/***************
- * Assign Icon
- */
-$GLOBALS['TCA']['tt_content']['ctrl']['typeicon_classes']['accordion'] = 'content-bulmapackage-accordion';
-
-/***************
- * Configure element type
- */
-$GLOBALS['TCA']['tt_content']['types']['accordion'] = array_replace_recursive(
-    $GLOBALS['TCA']['tt_content']['types']['accordion'],
-    [
-        'showitem' => '
-            --div--;core.form.tabs:general,
-                --palette--;frontend.ttc:palette.general;general,
-                --palette--;frontend.ttc:palette.headers;headers,
-                tx_bulmapackage_accordion_item,
-                tx_bulmapackage_accordion_item_active,
-            --div--;frontend.ttc:tabs.appearance,
-                --palette--;frontend.ttc:palette.frames;frames,
-                --palette--;frontend.ttc:palette.appearanceLinks;appearanceLinks,
-            --div--;core.form.tabs:language,
-                --palette--;;language,
-            --div--;core.form.tabs:access,
-                --palette--;;hidden,
-                --palette--;frontend.ttc:palette.access;access,
-            --div--;core.form.tabs:categories,
-                categories,
-            --div--;core.form.tabs:notes,
-                rowDescription,
-            --div--;core.form.tabs:extended,
-        ',
-    ]
-);
-
 $additionalColumns = [
     'tx_bulmapackage_accordion_item' => [
         'label' => 'bulma_package.backend:accordion_item',
@@ -109,3 +52,25 @@ $additionalColumns = [
 ];
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', $additionalColumns);
+
+ExtensionManagementUtility::addRecordType(
+    [
+        'label' => 'bulma_package.backend:content_element.accordion',
+        'description' => 'bulma_package.backend:content_element.accordion.description',
+        'value' => 'accordion',
+        'icon' => 'content-bulmapackage-accordion',
+        'group' => 'default',
+    ],
+    '
+            --palette--;;headers,
+            tx_bulmapackage_accordion_item,
+            tx_bulmapackage_accordion_item_active,
+        --div--;frontend.ttc:tabs.appearance,
+            --palette--;frontend.ttc:palette.frames;frames,
+            --palette--;frontend.ttc:palette.appearanceLinks;appearanceLinks,
+        --div--;core.form.tabs:categories,
+            categories,
+    ',
+    [],
+    'after:video'
+);

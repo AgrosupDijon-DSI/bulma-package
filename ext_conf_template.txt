@@ -14,9 +14,6 @@ disablePageTsTCEMAIN = 0
 # cat=PageTS; type=boolean; label=bulma_package.ext_conf_template:pageTs.disablePageTsTCEFORM
 disablePageTsTCEFORM = 0
 
-# cat=PageTS; type=boolean; label=bulma_package.ext_conf_template:pageTs.disablePageTsContentElements
-disablePageTsContentElements = 0
-
 
 ################
 ### FEATURES ###

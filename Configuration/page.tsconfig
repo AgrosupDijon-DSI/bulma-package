@@ -7,11 +7,6 @@
   @import 'EXT:bulma_package/Configuration/TsConfig/Page/Extension/News.tsconfig'
 [global]
 #
-# Add Content Elements
-[!extensionConfiguration.isToggleEnabled('bulma_package', 'disablePageTsContentElements')]
-  @import 'EXT:bulma_package/Configuration/TsConfig/Page/ContentElement/All.tsconfig'
-[global]
-#
 # Add BackendLayouts
 [!extensionConfiguration.isToggleEnabled('bulma_package', 'disablePageTsBackendLayouts')]
   @import 'EXT:bulma_package/Configuration/TsConfig/Page/Mod/WebLayout/BackendLayouts.tsconfig'

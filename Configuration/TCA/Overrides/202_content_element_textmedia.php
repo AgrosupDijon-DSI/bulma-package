@@ -20,7 +20,7 @@ ExtensionManagementUtility::addTcaSelectItem(
         'description' => 'frontend.ttc:CType.textmedia.description',
         'value' => 'textmedia',
         'icon' => 'mimetypes-x-content-text-media',
-        'group' => 'media',
+        'group' => 'default',
     ],
     'textmedia',
     'replace',
