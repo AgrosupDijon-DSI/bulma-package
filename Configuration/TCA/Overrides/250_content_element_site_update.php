@@ -16,7 +16,7 @@ ExtensionManagementUtility::addRecordType(
     ],
     '
         --palette--;;headers,
-        --palette--;bulma_package.backend:palette.siteupdatelayout;siteupdatelayout,
+        --palette--;;siteupdatelayout,
         --div--;frontend.ttc:tabs.appearance,
             --palette--;frontend.ttc:palette.frames;frames,
             --palette--;frontend.ttc:palette.appearanceLinks;appearanceLinks,
