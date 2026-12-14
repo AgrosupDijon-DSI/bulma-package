@@ -120,7 +120,7 @@ $thumbnail-menu-caption-subtitle-color-focus: $thumbnail-menu-caption-subtitle-c
       left: 0;
       width: 100%;
       height: 100%;
-      background-color: rgba(#{cv.getVar("thumbnail-menu-background")}, #{cv.getVar("thumbnail-menu-background-opacity")});
+      background-color: hsla(from #{cv.getVar("thumbnail-menu-background")} h s l / #{cv.getVar("thumbnail-menu-background-opacity")});
     }
 
     .thumbnail-menu-caption-inner {
@@ -189,7 +189,7 @@ $thumbnail-menu-caption-subtitle-color-focus: $thumbnail-menu-caption-subtitle-c
 
         .thumbnail-menu-image {
           &:after {
-            background-color: rgba(#{cv.getVar("thumbnail-menu-background")}, #{cv.getVar("thumbnail-menu-background-opacity-hover")});
+            background-color: hsla(from #{cv.getVar("thumbnail-menu-background")} h s l / #{cv.getVar("thumbnail-menu-background-opacity-hover")});
           }
 
           picture,
@@ -212,7 +212,7 @@ $thumbnail-menu-caption-subtitle-color-focus: $thumbnail-menu-caption-subtitle-c
 
     .inverted-thumbnail {
       .thumbnail-menu-image:after {
-        background-color: rgba(#{cv.getVar("thumbnail-menu-background")}, #{cv.getVar("thumbnail-menu-background-opacity-hover")});
+        background-color: hsla(from #{cv.getVar("thumbnail-menu-background")} h s l / #{cv.getVar("thumbnail-menu-background-opacity-hover")});
       }
 
       .thumbnail-menu-link {
@@ -227,7 +227,7 @@ $thumbnail-menu-caption-subtitle-color-focus: $thumbnail-menu-caption-subtitle-c
         &:focus {
           .thumbnail-menu-image {
             &:after {
-              background-color: rgba(#{cv.getVar("thumbnail-menu-background")}, #{cv.getVar("thumbnail-menu-background-opacity")});
+              background-color: hsla(from #{cv.getVar("thumbnail-menu-background")} h s l / #{cv.getVar("thumbnail-menu-background-opacity")});
             }
 
             picture,
