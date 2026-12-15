@@ -16,6 +16,7 @@
   $content-heading-color: bpk_v.$content-heading-color !default,
   $content-table-cell-heading-color: bpk_v.$content-table-cell-heading-color !default,
   $content-table-head-cell-color: bpk_v.$content-table-head-cell-color !default,
+  $content-heading-weight: cv.getVar("weight-semibold") !default,
 
   // Title
   $title-color: bpk_v.$title-color !default,
