@@ -96,7 +96,10 @@ final readonly class ThemeCustomizationMiddleware implements MiddlewareInterface
                 'theme-customization-' . $layoutUid,
                 $style,
                 [],
-                ['priority' => true]
+                [
+                    'priority' => true,
+                    'csp' => true
+                ]
             );
         }
     }
