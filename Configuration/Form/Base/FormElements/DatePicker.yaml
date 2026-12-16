@@ -2,6 +2,8 @@ prototypes:
   standard:
     formElementsDefinition:
       DatePicker:
+        formEditor:
+          group: null
         properties:
           containerClassAttribute: control
           elementClassAttribute: input
