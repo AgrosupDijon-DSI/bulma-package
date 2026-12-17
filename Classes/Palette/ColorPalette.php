@@ -45,9 +45,14 @@ final readonly class ColorPalette
     public function generate(array $settings): array
     {
         $variables = $this->collectVariables($settings);
+
+        $prefix = strtolower((string)($settings['cssVarsPrefix'] ?? ''));
+        $prefix = trim((string)preg_replace('/[^a-z0-9-]/', '', $prefix), '-');
+        $prefix = $prefix !== '' ? $prefix : 'bulma';
+
         $lines = [];
         foreach ($variables as $name => $value) {
-            $lines[] = sprintf('  --' . ($settings['cssVarsPrefix'] ?? 'bulma-') . '%s: %s;', $name, $value);
+            $lines[] = sprintf('  --%s-%s: %s;', $prefix, $name, $value);
         }
 
         return $lines;

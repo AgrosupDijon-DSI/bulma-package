@@ -92,7 +92,7 @@ plugin.bulma_package {
   settings {
     colorPalette {
       # cat=bulma package: color palette configuration/190/100; type=string; label=Prefix for css variables
-      cssVarsPrefix = bulma-
+      cssVarsPrefix = bulma
 
       # cat=bulma package: color palette configuration/190/110; type=boolean; label=If true, and link is empty, primary color will be used
       linkFallbackToPrimary = 0
