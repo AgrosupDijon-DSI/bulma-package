@@ -11,12 +11,12 @@ declare(strict_types=1);
 
 namespace AgrosupDijon\BulmaPackage\Controller;
 
-use TYPO3\CMS\Backend\Template\Components\ComponentFactory;
 use Doctrine\DBAL\Exception;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Backend\Attribute\AsController;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Template\Components\ButtonBar;
+use TYPO3\CMS\Backend\Template\Components\ComponentFactory;
 use TYPO3\CMS\Backend\Template\ModuleTemplate;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
@@ -37,16 +37,15 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 #[AsController]
 class WebsiteModuleController extends ActionController
 {
+    private const MODULE_ROUTE = 'system_BulmaPackageWebsitesettings';
+
     protected ModuleTemplate $moduleTemplate;
 
-    /**
-     * Default constructor
-     */
     public function __construct(
         protected readonly SiteFinder $siteFinder,
         protected readonly ModuleTemplateFactory $moduleTemplateFactory,
-        protected UriBuilder $backendUriBuilder,
-        protected IconFactory $iconFactory,
+        protected readonly UriBuilder $backendUriBuilder,
+        protected readonly IconFactory $iconFactory,
         private readonly ConnectionPool $connectionPool,
         private readonly ComponentFactory $componentFactory,
         private readonly ExtensionConfiguration $extensionConfiguration
@@ -63,12 +62,12 @@ class WebsiteModuleController extends ActionController
      * Display administration interface
      * @throws Exception
      */
-    protected function overviewAction(): ResponseInterface
+    public function overviewAction(): ResponseInterface
     {
         $allSites = $this->siteFinder->getAllSites(false);
 
         $languages = [];
-        foreach ($allSites as $identifier => $site) {
+        foreach ($allSites as $site) {
             foreach ($site->getAllLanguages() as $language) {
                 $languages[$language->getLanguageId()] = $language;
             }
@@ -125,12 +124,16 @@ class WebsiteModuleController extends ActionController
     {
         $buttonBar = $this->moduleTemplate->getDocHeaderComponent()->getButtonBar();
         $reloadButton = $this->componentFactory->createLinkButton()
-            ->setHref((string)$this->request->getAttribute('normalizedParams')?->getRequestUri())
+            ->setHref((string)$this->backendUriBuilder->buildUriFromRoute(
+                self::MODULE_ROUTE,
+                ['action' => $currentAction]
+            ))
             ->setTitle($this->getLanguageService()->sL('core.core:labels.reload'))
             ->setIcon($this->iconFactory->getIcon('actions-refresh', IconSize::SMALL));
         $buttonBar->addButton($reloadButton, ButtonBar::BUTTON_POSITION_RIGHT);
+
         $shortcutButton = $this->componentFactory->createShortcutButton()
-            ->setRouteIdentifier('system_BulmaPackageWebsitesettings')
+            ->setRouteIdentifier(self::MODULE_ROUTE)
             ->setArguments(['action' => $currentAction])
             ->setDisplayName($shortcutDisplayName);
         $buttonBar->addButton($shortcutButton, ButtonBar::BUTTON_POSITION_RIGHT);
@@ -140,80 +143,84 @@ class WebsiteModuleController extends ActionController
      * Display tx_bulmapackage_custom_color
      * @throws Exception
      */
-    protected function customColorsAction(): ResponseInterface
+    public function customColorsAction(): ResponseInterface
     {
-        if (!$this->isTableAccessible('tx_bulmapackage_custom_color', 'disableCustomColorsAction')) {
+        if (!$this->isTableAccessible('tx_bulmapsackage_custom_color', 'disableCustomColorsAction')) {
             return $this->accessDeniedResponse();
         }
 
-        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tx_bulmapackage_custom_color');
-        $queryBuilder->getRestrictions()->removeByType(HiddenRestriction::class);
-        $result = $queryBuilder
-            ->select('*')
-            ->from('tx_bulmapackage_custom_color')
-            ->executeQuery();
-
-        $this->moduleTemplate->assign('customColors', $result->fetchAllAssociative());
+        $records = $this->fetchRecords('tx_bulmapackage_custom_color');
+        $this->moduleTemplate->assign('customColors', $records);
 
         $this->addMainMenu('customColors');
         $this->configureCommonDocHeader('customColors', $this->getLanguageService()->sL('bulma_package.websitemodule:customColors.title'));
-        $this->configureCustomColorsDocHeader();
+        $this->configureRecordCreateDocHeader(
+            'tx_bulmapackage_custom_color',
+            'customColors',
+            'bulma_package.websitemodule:customColors.color.create'
+        );
 
         return $this->moduleTemplate->renderResponse('WebsiteModule/CustomColors');
-    }
-
-    protected function configureCustomColorsDocHeader(): void
-    {
-        $buttonBar = $this->moduleTemplate->getDocHeaderComponent()->getButtonBar();
-        $addCustomColorButton = $this->componentFactory->createLinkButton()
-            ->setIcon($this->iconFactory->getIcon('actions-plus', IconSize::SMALL))
-            ->setTitle($this->getLanguageService()->sL('bulma_package.websitemodule:customColors.color.create'))
-            ->setShowLabelText(true)
-            ->setHref((string)$this->backendUriBuilder->buildUriFromRoute('record_edit', [
-                'edit' => ['tx_bulmapackage_custom_color' => [0 => 'new']],
-                'returnUrl' => $this->request->getAttribute('normalizedParams')?->getRequestUri(),
-            ]));
-        $buttonBar->addButton($addCustomColorButton);
     }
 
     /**
      * Display tx_bulmapackage_meta_tags
      * @throws Exception
      */
-    protected function metaTagsAction(): ResponseInterface
+    public function metaTagsAction(): ResponseInterface
     {
         if (!$this->isTableAccessible('tx_bulmapackage_meta_tags', 'disableMetaTagsAction')) {
             return $this->accessDeniedResponse();
         }
 
-        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tx_bulmapackage_meta_tags');
-        $queryBuilder->getRestrictions()->removeByType(HiddenRestriction::class);
-        $result = $queryBuilder
-            ->select('*')
-            ->from('tx_bulmapackage_meta_tags')
-            ->executeQuery();
-
-        $this->moduleTemplate->assign('metaTags', $result->fetchAllAssociative());
+        $records = $this->fetchRecords('tx_bulmapackage_meta_tags');
+        $this->moduleTemplate->assign('metaTags', $records);
 
         $this->addMainMenu('metaTags');
         $this->configureCommonDocHeader('metaTags', $this->getLanguageService()->sL('bulma_package.websitemodule:metaTags.title'));
-        $this->configureMetaTagsDocHeader();
+        $this->configureRecordCreateDocHeader(
+            'tx_bulmapackage_meta_tags',
+            'metaTags',
+            'bulma_package.websitemodule:metaTags.meta.create'
+        );
 
         return $this->moduleTemplate->renderResponse('WebsiteModule/MetaTags');
     }
 
-    protected function configureMetaTagsDocHeader(): void
+    protected function configureRecordCreateDocHeader(string $table, string $returnAction, string $labelKey): void
     {
         $buttonBar = $this->moduleTemplate->getDocHeaderComponent()->getButtonBar();
-        $addMetaTagsButton = $this->componentFactory->createLinkButton()
+        $returnUrl = (string)$this->backendUriBuilder->buildUriFromRoute(
+            self::MODULE_ROUTE,
+            ['action' => $returnAction]
+        );
+
+        $addButton = $this->componentFactory->createLinkButton()
             ->setIcon($this->iconFactory->getIcon('actions-plus', IconSize::SMALL))
-            ->setTitle($this->getLanguageService()->sL('bulma_package.websitemodule:metaTags.meta.create'))
+            ->setTitle($this->getLanguageService()->sL($labelKey))
             ->setShowLabelText(true)
             ->setHref((string)$this->backendUriBuilder->buildUriFromRoute('record_edit', [
-                'edit' => ['tx_bulmapackage_meta_tags' => [0 => 'new']],
-                'returnUrl' => $this->request->getAttribute('normalizedParams')?->getRequestUri(),
+                'edit' => [$table => [0 => 'new']],
+                'returnUrl' => $returnUrl,
             ]));
-        $buttonBar->addButton($addMetaTagsButton);
+        $buttonBar->addButton($addButton);
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     * @throws Exception
+     */
+    protected function fetchRecords(string $table): array
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable($table);
+        $queryBuilder->getRestrictions()->removeByType(HiddenRestriction::class);
+        $queryBuilder->getRestrictions()->add(GeneralUtility::makeInstance(WorkspaceRestriction::class, 0));
+
+        return $queryBuilder
+            ->select('*')
+            ->from($table)
+            ->executeQuery()
+            ->fetchAllAssociative();
     }
 
     /**
@@ -233,16 +240,17 @@ class WebsiteModuleController extends ActionController
             ->executeQuery();
 
         while ($row = $result->fetchAssociative()) {
+            $pid = (int)$row['pid'];
             // Ignore settings of pages the user is not allowed to see (not listed in $pages)
-            if (!isset($pages[$row['pid']])) {
+            if (!isset($pages[$pid])) {
                 continue;
             }
-            $pages[$row['pid']]['bulmaSettings'][$row['sys_language_uid']] = $row;
+            $pages[$pid]['bulmaSettings'][$row['sys_language_uid']] = $row;
         }
     }
 
     /**
-     * Returns a list of pages that have 'is_siteroot' set, or 'module' LIKE "tx_bulmapackage_settings"
+     * Returns a list of pages that have 'is_siteroot' set, or 'module' = "tx_bulmapackage_settings"
      *
      * @param array $languages
      * @return array
@@ -268,8 +276,10 @@ class WebsiteModuleController extends ActionController
                 // Only pages the current backend user is allowed to see (always true for admins)
                 $backendUser->getPagePermsClause(Permission::PAGE_SHOW)
             )
-            ->orderBy('pid')
-            ->addOrderBy('sorting')
+            // Ensure default language records (sys_language_uid = 0) are processed before translations
+            ->orderBy('sys_language_uid', 'ASC')
+            ->addOrderBy('pid', 'ASC')
+            ->addOrderBy('sorting', 'ASC')
             ->executeQuery();
 
         $pages = [];
@@ -279,29 +289,34 @@ class WebsiteModuleController extends ActionController
                 continue;
             }
 
-            // The permission columns are needed to check access to each ancestor
-            $row['rootline'] = BackendUtility::BEgetRootLine(
-                (int)$row['uid'],
-                '',
-                false,
-                ['perms_userid', 'perms_groupid', 'perms_user', 'perms_group', 'perms_everybody']
-            );
-            array_pop($row['rootline']);
-            $row['rootline'] = array_reverse($row['rootline']);
-            // Do not reveal the titles of ancestors the user cannot see
-            $row['rootline'] = array_values(array_filter(
-                $row['rootline'],
-                static fn (array $page): bool => $backendUser->doesUserHaveAccess($page, Permission::PAGE_SHOW)
-            ));
-            $i = 0;
-            foreach ($row['rootline'] as &$record) {
-                $record['margin'] = $i++ * 20;
-            }
-            if ($row['sys_language_uid'] == 0) {
+            $languageUid = (int)$row['sys_language_uid'];
+            if ($languageUid === 0) {
+                // The permission columns are needed to check access to each ancestor
+                $row['rootline'] = BackendUtility::BEgetRootLine(
+                    (int)$row['uid'],
+                    '',
+                    false,
+                    ['perms_userid', 'perms_groupid', 'perms_user', 'perms_group', 'perms_everybody']
+                );
+                array_pop($row['rootline']);
+                $row['rootline'] = array_reverse($row['rootline']);
+                // Do not reveal the titles of ancestors the user cannot see
+                $row['rootline'] = array_values(array_filter(
+                    $row['rootline'],
+                    static fn (array $page): bool => $backendUser->doesUserHaveAccess($page, Permission::PAGE_SHOW)
+                ));
+                $i = 0;
+                foreach ($row['rootline'] as &$record) {
+                    $record['margin'] = $i++ * 20;
+                }
+                unset($record);
                 $row['bulmaSettings'][0] = false;
                 $pages[(int)$row['uid']] = $row;
-            } elseif (isset($languages[$row['sys_language_uid']])) {
-                $pages[(int)$row['l10n_parent']]['bulmaSettings'][$row['sys_language_uid']] = false;
+            } elseif (isset($languages[$languageUid])) {
+                $parentUid = (int)$row['l10n_parent'];
+                if (isset($pages[$parentUid])) {
+                    $pages[$parentUid]['bulmaSettings'][$languageUid] = false;
+                }
             }
         }
 
@@ -310,7 +325,6 @@ class WebsiteModuleController extends ActionController
 
     /**
      * A table is usable if the action is not disabled in the extension configuration
-     * (disabling only hid the menu entry before, the action itself stayed reachable by URL)
      * and if the backend user is allowed to read the table.
      */
     protected function isTableAccessible(string $table, string $disableConfigKey): bool
@@ -335,7 +349,10 @@ class WebsiteModuleController extends ActionController
             $this->getLanguageService()->sL('beuser.mod_permission:A_Denied'),
             ContextualFeedbackSeverity::ERROR
         );
-        return $this->moduleTemplate->renderResponse('WebsiteModule/Empty');
+        return $this->moduleTemplate
+            ->renderResponse('WebsiteModule/Empty')
+            ->withStatus(403);
+        ;
     }
 
     protected function getBackendUser(): BackendUserAuthentication

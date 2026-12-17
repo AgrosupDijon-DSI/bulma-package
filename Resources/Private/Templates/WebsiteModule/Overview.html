@@ -6,6 +6,7 @@
 
 <f:layout name="Module"/>
 <f:section name="Content">
+    <f:asset.module identifier="@typo3/backend/localization.js"/>
 	<h1><f:translate key="bulma_package.websitemodule:overview.title" /></h1>
 	<f:flashMessages />
 	<f:if condition="{pages}">
@@ -52,10 +53,15 @@
 													</be:link.newRecord>
 												</f:then>
 												<f:else if="{page.bulmaSettings.0}">
-													<f:variable name="justLocalized">tx_bulmapackage_settings%3A{page.bulmaSettings.0.uid}%3A{language}</f:variable>
-													<a class="btn btn-default" href="{be:moduleLink(route: 'tce_db', query: 'cmd[tx_bulmapackage_settings][{page.bulmaSettings.0.uid}][localize]={language}&redirect={f:be.uri(route: \'system_BulmaPackageWebsitesettings\')}&justLocalized={justLocalized -> f:format.urlencode()}')}">
-														<core:icon identifier="{languages.{language}.flagIdentifier}" /> <f:translate key="bulma_package.websitemodule:overview.configuration.translate" />
-													</a>
+                                                    <typo3-backend-localization-button
+                                                        class="btn btn-default"
+                                                        record-type="tx_bulmapackage_settings"
+                                                        record-uid="{page.bulmaSettings.0.uid}"
+                                                        target-language="{language}"
+                                                        return-url="{f:be.uri(route: 'system_BulmaPackageWebsitesettings')}"
+                                                    >
+                                                        <core:icon identifier="{languages.{language}.flagIdentifier}" /> <f:translate key="bulma_package.websitemodule:overview.configuration.translate" />
+                                                    </typo3-backend-localization-button>
 												</f:else>
 											</f:if>
 										</f:else>
