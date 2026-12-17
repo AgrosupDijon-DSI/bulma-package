@@ -12,7 +12,7 @@ declare(strict_types=1);
 namespace AgrosupDijon\BulmaPackage\ViewHelpers;
 
 use TYPO3\CMS\Core\Resource\Exception\ResourceDoesNotExistException;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Core\Resource\Security\SvgSanitizer;
 use TYPO3\CMS\Extbase\Service\ImageService;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
@@ -25,6 +25,12 @@ class InlineSvgViewHelper extends AbstractViewHelper
      * @var bool
      */
     protected $escapeOutput = false;
+
+    public function __construct(
+        private readonly ImageService $imageService,
+        private readonly SvgSanitizer $svgSanitizer,
+    ) {
+    }
 
     /**
      * Initialize arguments.
@@ -45,46 +51,52 @@ class InlineSvgViewHelper extends AbstractViewHelper
     {
         $src = (string)$this->arguments['src'];
         $image = $this->arguments['image'];
+
         if (($src === '' && $image === null) || ($src !== '' && $image !== null)) {
             throw new \Exception('You must either specify a string src or a File object.', 1530601100);
         }
+
         try {
-            $imageService = self::getImageService();
-            $image = $imageService->getImage($src, $image, false);
-            if ($image->getProperty('extension') !== 'svg') {
+            $processedImage = $this->imageService->getImage($src, $image, false);
+            if ($processedImage->getProperty('extension') !== 'svg') {
                 return '';
             }
 
-            $svgContent = $image->getContents();
-            $svgContent = trim((string)preg_replace('/<script[\s\S]*?>[\s\S]*?<\/script>/i', '', $svgContent));
-
-            // Exit if file does not contain content
-            if ($svgContent === '') {
+            $rawSvgContent = $processedImage->getContents();
+            if (trim($rawSvgContent) === '') {
                 return '';
             }
 
-            // Disables the functionality to allow external entities to be loaded when parsing the XML, must be kept
-            $svgElement = simplexml_load_string($svgContent);
-            if (!$svgElement instanceof \SimpleXMLElement) {
+            $sanitizedSvg = $this->svgSanitizer->sanitizeContent($rawSvgContent);
+            if ($sanitizedSvg === '') {
                 return '';
             }
 
-            // Override css class
-            $class = trim(htmlspecialchars((string)$this->arguments['class']));
-            $class = !empty($class) ? $class : null;
-            $svgElement = self::setAttribute($svgElement, 'class', $class);
-            $width = (int)($this->arguments['width']) > 0 ? (string)(int)($this->arguments['width']) : null;
-            $svgElement = self::setAttribute($svgElement, 'width', $width);
-            $height = (int)($this->arguments['height']) > 0 ? (string)(int)($this->arguments['height']) : null;
-            $svgElement = self::setAttribute($svgElement, 'height', $height);
-
-            // remove xml version tag
-            $domXml = dom_import_simplexml($svgElement);
-            if (!$domXml instanceof \DOMElement || !$domXml->ownerDocument instanceof \DOMDocument) {
+            $dom = new \DOMDocument();
+            if (!$dom->loadXML($sanitizedSvg, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING)) {
                 return '';
             }
 
-            return (string)$domXml->ownerDocument->saveXML($domXml->ownerDocument->documentElement);
+            $svgElement = $dom->documentElement;
+            if (!$svgElement instanceof \DOMElement || strtolower($svgElement->tagName) !== 'svg') {
+                return '';
+            }
+
+            // Override attributes
+            $class = trim((string)$this->arguments['class']);
+            if ($class !== '' && preg_match('/^[a-zA-Z0-9_\-\s]+$/', $class)) {
+                $svgElement->setAttribute('class', $class);
+            }
+            $width = (int)$this->arguments['width'];
+            if ($width > 0) {
+                $svgElement->setAttribute('width', (string)$width);
+            }
+            $height = (int)$this->arguments['height'];
+            if ($height > 0) {
+                $svgElement->setAttribute('height', (string)$height);
+            }
+
+            return (string)$dom->saveXML($svgElement);
         } catch (ResourceDoesNotExistException $e) {
             // thrown if file does not exist
             throw new \Exception($e->getMessage(), 1530601100, $e);
@@ -98,33 +110,5 @@ class InlineSvgViewHelper extends AbstractViewHelper
             // thrown if file storage does not exist
             throw new \Exception($e->getMessage(), 1530601103, $e);
         }
-    }
-
-    /**
-     * @param \SimpleXMLElement $element
-     * @param string $attribute
-     * @param string $value
-     */
-    protected static function setAttribute(\SimpleXMLElement $element, string $attribute, ?string $value): \SimpleXMLElement
-    {
-        if ($value !== null) {
-            if (isset($element->attributes()->$attribute)) {
-                $element->attributes()->$attribute = $value;
-            } else {
-                $element->addAttribute($attribute, $value);
-            }
-        }
-
-        return $element;
-    }
-
-    /**
-     * Return an instance of ImageService using object manager
-     *
-     * @return ImageService
-     */
-    protected static function getImageService(): ImageService
-    {
-        return GeneralUtility::makeInstance(ImageService::class);
     }
 }
