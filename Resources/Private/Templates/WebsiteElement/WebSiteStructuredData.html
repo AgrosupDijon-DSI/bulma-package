@@ -4,7 +4,7 @@
 {
     "@context" : "https://schema.org",
     "@type" : "WebSite",
-    "name" : "<f:format.raw>{data.wsd_name}</f:format.raw>",<f:if condition="{data.wsd_alternate_name}">
+    "name" : {data.wsd_name -> f:format.json()},<f:if condition="{data.wsd_alternate_name}">
     "alternateName" : {alternateName -> f:format.json()},</f:if>
     "url" : "<f:uri.page pageUid="{rootPageUid}" absolute="1" />"
 }

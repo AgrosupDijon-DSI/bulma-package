@@ -32,13 +32,13 @@
                 useNonce="1"
 >
 <f:for each="{trackingCodes}" as="trackingCode" iteration="i">
-    var gaProperty<f:format.raw>{i.cycle}</f:format.raw> = '<f:format.raw>{trackingCode}</f:format.raw>';
+    var gaProperty{i.cycle} = {trackingCode -> f:format.json()};
 </f:for>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
 <f:for each="{trackingCodes}" as="trackingCode" iteration="i">
-    gtag('config', gaProperty<f:format.raw>{i.cycle}</f:format.raw>, {
+    gtag('config', gaProperty{i.cycle}, {
         'cookie_expires': 34000000,
         'anonymize_ip': true
     });
